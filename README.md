@@ -1,6 +1,6 @@
 # Apple Maps listings API for multiple locations with curl
 
-The [video]({{VIDEO_URL}}) and [written guide](https://www.listingsapi.com/blog/apple-maps-listings-api-multiple-locations?utm_source=github&utm_medium=syndication&utm_campaign=seed_content) show how to use an Apple Maps listings API for multiple locations when 3 branches share a name. The scripts call Listings API, a third-party REST API, at `https://listingsapi.com/api/v4`. You can look up 3 store codes in 1 request. Creating locations takes 1 request per store. The sample batch stops locally, and the video checks the status of a separate location in a demo account.
+The [video](https://www.youtube.com/watch?v=wN_ATPBbKLI) and [written guide](https://www.listingsapi.com/blog/apple-maps-listings-api-multiple-locations?utm_source=github&utm_medium=syndication&utm_campaign=seed_content) show how to use an Apple Maps listings API for multiple locations when 3 branches share a name. The scripts call Listings API, a third-party REST API, at `https://listingsapi.com/api/v4`. You can look up 3 store codes in 1 request. Creating locations takes 1 request per store. The sample batch stops locally, and the video checks the status of a separate location in a demo account.
 
 ## What you need
 
