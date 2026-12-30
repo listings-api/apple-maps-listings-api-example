@@ -54,6 +54,8 @@ This reads page 1 of `/connected-accounts` for `publisher=AppleAccount`, up to 2
 
 ## 3. Prepare the branch files
 
+Before you add real store details, copy the example folder outside Git and work in that copy. Keep only sample data in the public branch files.
+
 Use 1 `branch-*.json` file per store. Before a real run, replace all sample details, including the 555 numbers and `.example` URLs. Give each branch a distinct `input.storeId` from your own system.
 
 - Set `input.enabledSiteIds` to a list containing only your Apple Maps site ID. Replace the demo value `384` in the files and in `SITE_ID` in `check.py`. Omitting the list queues every publisher on the plan, subject to eligibility and exclusions.
