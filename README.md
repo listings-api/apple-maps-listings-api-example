@@ -1,10 +1,10 @@
 # Apple Maps listings API for multiple locations with curl
 
-The [video]({{VIDEO_URL}}) and [written guide](https://www.listingsapi.com/blog/apple-maps-listings-api-multiple-locations) show how to use an Apple Maps listings API for multiple locations when 3 branches share a name. The scripts call Listings API, a third-party REST API, at `https://listingsapi.com/api/v4`. You can look up 3 store codes in 1 request. Creating locations takes 1 request per store. The sample batch stops locally, and the video checks the status of a separate location in a demo account.
+The [video]({{VIDEO_URL}}) and [written guide](https://www.listingsapi.com/blog/apple-maps-listings-api-multiple-locations?utm_source=github&utm_medium=syndication&utm_campaign=seed_content) show how to use an Apple Maps listings API for multiple locations when 3 branches share a name. The scripts call Listings API, a third-party REST API, at `https://listingsapi.com/api/v4`. You can look up 3 store codes in 1 request. Creating locations takes 1 request per store. The sample batch stops locally, and the video checks the status of a separate location in a demo account.
 
 ## What you need
 
-- A Listings API account on the Enterprise plan for [Apple Maps sync](https://www.listingsapi.com/network/apple-maps).
+- A Listings API account on the Enterprise plan for [Apple Maps sync](https://www.listingsapi.com/network/apple-maps?utm_source=github&utm_medium=syndication&utm_campaign=seed_content).
 - A Read key for lookups and a Write key for creating locations or generating connect links.
 - Python 3, Bash and curl.
 
@@ -30,11 +30,11 @@ Run the commands in this folder. Set `LISTINGSAPI_KEY` in your environment to th
 bash requests.sh sites
 ```
 
-[GET /plan-sites](https://www.listingsapi.com/docs/api/plan-sites-list) lists the publishers on your plan. Check the Apple Maps row for the site ID and confirm that the output says `US supported: True` for these US stores. The demo account returned `384`. Use the ID your account returns.
+[GET /plan-sites](https://www.listingsapi.com/docs/api/plan-sites-list?utm_source=github&utm_medium=syndication&utm_campaign=seed_content) lists the publishers on your plan. Check the Apple Maps row for the site ID and confirm that the output says `US supported: True` for these US stores. The demo account returned `384`. Use the ID your account returns.
 
 ## 2. Connect the owner’s account if needed
 
-An owner with a verified Apple Business account can authorize your app through a [connect link](https://listingsapi.com/guides/connect-apple-business-connect). Otherwise, Listings API can submit through its own Apple Business Connect account. Apple verifies those details before publication.
+An owner with a verified Apple Business account can authorize your app through a [connect link](https://listingsapi.com/guides/connect-apple-business-connect?utm_source=github&utm_medium=syndication&utm_campaign=seed_content). Otherwise, Listings API can submit through its own Apple Business Connect account. Apple verifies those details before publication.
 
 For the owner route, use a Write key and an existing location ID. Set `SUCCESS_URL` and `ERROR_URL` to absolute HTTPS URLs in your app.
 
@@ -57,7 +57,7 @@ This reads page 1 of `/connected-accounts` for `publisher=AppleAccount`, up to 2
 Use 1 `branch-*.json` file per store. Before a real run, replace all sample details, including the 555 numbers and `.example` URLs. Give each branch a distinct `input.storeId` from your own system.
 
 - Set `input.enabledSiteIds` to a list containing only your Apple Maps site ID. Replace the demo value `384` in the files and in `SITE_ID` in `check.py`. Omitting the list queues every publisher on the plan, subject to eligibility and exclusions.
-- Look up the business category in [GET /sub-categories](https://www.listingsapi.com/docs/api/subcategories-overview). Use its `databaseId` for `input.subCategoryId`. The demo account used `335` for Pet Store. This is a Listings API category.
+- Look up the business category in [GET /sub-categories](https://www.listingsapi.com/docs/api/subcategories-overview?utm_source=github&utm_medium=syndication&utm_campaign=seed_content). Use its `databaseId` for `input.subCategoryId`. The demo account used `335` for Pet Store. This is a Listings API category.
 - Write at least 200 characters for each `input.description`.
 
 ## 4. Check the files locally
@@ -74,9 +74,9 @@ This sends nothing. It checks required fields and flags repeated store codes. It
 bash requests.sh codes
 ```
 
-The script sends all the branch codes in 1 [GET /locations-by-store-codes](https://www.listingsapi.com/docs/api/locations-by-store-codes) request. To check just 1 code, run `bash requests.sh codes PAW-02` with your own code in place of `PAW-02`.
+The script sends all the branch codes in 1 [GET /locations-by-store-codes](https://www.listingsapi.com/docs/api/locations-by-store-codes?utm_source=github&utm_medium=syndication&utm_campaign=seed_content) request. To check just 1 code, run `bash requests.sh codes PAW-02` with your own code in place of `PAW-02`.
 
-The viewer treats `data.getLocationsByStoreCodes: null` as 0 matches. Compare addresses even then. An older record may use another code or have none. Set aside files for existing stores and [update those records by ID](https://www.listingsapi.com/guides/update-a-location). The submit script does not run this lookup for you.
+The viewer treats `data.getLocationsByStoreCodes: null` as 0 matches. Compare addresses even then. An older record may use another code or have none. Set aside files for existing stores and [update those records by ID](https://www.listingsapi.com/guides/update-a-location?utm_source=github&utm_medium=syndication&utm_campaign=seed_content). The submit script does not run this lookup for you.
 
 ## 6. Review the batch before creating locations
 
@@ -92,7 +92,7 @@ This local check stops on the supplied samples with `No requests sent.` It looks
 bash submit.sh
 ```
 
-After the same local check passes, the loop sends [POST /locations](https://www.listingsapi.com/docs/api/locations-create) once per matching file. Even HTTP 200 can contain errors. The verifier checks top-level errors and `data.createLocation.errors` before accepting the result. Save the returned ID alongside the store code.
+After the same local check passes, the loop sends [POST /locations](https://www.listingsapi.com/docs/api/locations-create?utm_source=github&utm_medium=syndication&utm_campaign=seed_content) once per matching file. Even HTTP 200 can contain errors. The verifier checks top-level errors and `data.createLocation.errors` before accepting the result. Save the returned ID alongside the store code.
 
 If the connection drops, look up that code again before retrying. The create may have succeeded. Set aside every confirmed create before restarting the loop. It processes all matching files again.
 
@@ -116,7 +116,7 @@ The script reads `GET /locations/{locationId}/listings/premium`. The viewer sele
 
 `webhook.py` is a design example. Its `handle` function filters for `listing.submission` events where `data.site.name` is `Apple Maps`. It passes `data.location_id` and the top-level `status` and `live_link` to your `recheck` callback.
 
-Have your receiver return HTTP 200 within 5 seconds and queue the status check in step 7 for that ID. The [webhook reports terminal outcomes](https://www.listingsapi.com/guides/check-listing-status-and-live-links) and delivery is never retried. Check pending records separately in case no event arrives.
+Have your receiver return HTTP 200 within 5 seconds and queue the status check in step 7 for that ID. The [webhook reports terminal outcomes](https://www.listingsapi.com/guides/check-listing-status-and-live-links?utm_source=github&utm_medium=syndication&utm_campaign=seed_content) and delivery is never retried. Check pending records separately in case no event arrives.
 
 ## Keep credentials private
 
